@@ -1,12 +1,19 @@
-This project investigates whether expression of a given gene responds to loss of TP53 in human cancer.
-This particular analysis focuses on the expression of DDB2 in pancreatic adenocarcinoma (PAAD) between normal tissue, wild-type and TP53-mutant tumours. 
+**Title and Purpose**
+This project investigates whether expression of a given gene responds to loss of TP53 in human cancer. This analysis focuses on a comparison of the expression of DDB2 in pancreatic adenocarcinoma (PAAD) between normal tissue, wild-type and TP53-mutant tumours. 
 
-The program consists of 3 notebooks each including numerous separate functions that contribute to a full analysis, with each one building on the last. These were divided and structured accordingly to minimise code repetition and enhance readability and testability. Functions were initially completed step-by-step in separate cells, and placed together once everything worked correctly. Also, these functions were returned in the form of tables to reflect a clinical paper, as well as dictionaries.
 
-Notebook 1 cleans and organises raw patient data, and generate only relevant columns to be placed into Table 1 which describes the patient cohort. 
-Notebook 2 takes the clean data, creates a landscape and runs statistical comparisons of the groups between tissue groups using a Mann-Whitney U test, which is then summarised in a figure, followed by execution of a full analysis. This uses the median difference between groups and a log2(TPM + 0.001) scale.
-Notebook 3 runs an extended analysis investigating whether the results are tissue-specific, or are similar in other human cancer types.
+**How to Run the Program:**
+Open each notebook in Colab and run the setup cell first to download the patient data and install relevant packages (such as pandas, numpy and matplotlib). Execute every subsequent cell to run functions individually.
 
-To run each notebook in the program, begin by running the setup cell to generate or download the patient data and install the relevant packages, and execute every subsequent cell in order to run the function. Run the various test check cells, which use example data to ensure that this code can work on any dataset. Code was also modified based on these checks to confirm accuracy of calculations and findings.
 
-Overall findings were described following the full analysis in one sentence. DDB2 expression was significantly lower in TP53-mutant tumours compared with TP53 wild-type tumours, with a median difference of -0.127 (p = 0.0488) on the log2 scale, consistent with DDB2 being a TP53 target gene, and this is lost when TP53 is mutated.
+**Inputs and Outputs:**
+The first notebook is expecting an input of the raw patient export from a database, including patient ID, time since last follow-up, and sample types represented by numbers. The output will display the cleaned data, which can be reused to calculate samples sizes, median expression differences and run statistical testing to compare DDB2 expression between sample groups. 
+
+
+**Code Design:**
+The code was structured and divided into functions, with each one building on the last, to improve readability, minimise repetition and make individual components easier to test and modify, if necessary. This was importantly used in run_analysis() and compare_across_cancers(), where compare_groups() was reused to repeat statistical testing for every cancer type. Cancer types were only included if samples met the minimum group size criteria to produce reliable results. Code was returned in the form of pandas DataFrames as well as dictionaries to reflect values within a clinical paper and allow results to be organised and sorted easily, for example by p-value. The plot_comparison() function was also included to return a figure to illustrate the individual points between normal, wild-type and mutant samples.
+
+
+**Testing:**
+Code was tested using example data or manually created datasets with known values to ensure calculations were correct. “Assert” statements were used to ensure that invalid calculations were handled correctly. Findings were described following the full analysis: DDB2 expression was significantly lower in TP53-mutant tumours compared with TP53 wild-type tumours, with a median difference of -0.127 (p = 0.0488) on the log2 scale, consistent with DDB2 being a TP53 target gene, and this is lost when TP53 is mutated.
+
